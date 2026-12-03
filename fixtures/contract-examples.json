@@ -1,0 +1,118 @@
+{
+  "settings": {
+    "sectors": [
+      "works",
+      "equipment"
+    ],
+    "minimum_weight": 2,
+    "vocabulary": {
+      "submission": [
+        "deadline",
+        "closing"
+      ],
+      "eligibility": [
+        "qualifications",
+        "accreditation"
+      ]
+    }
+  },
+  "next_settings": {
+    "sectors": [
+      "works",
+      "equipment"
+    ],
+    "minimum_weight": 3,
+    "vocabulary": {
+      "submission": [
+        "deadline",
+        "closing"
+      ],
+      "eligibility": [
+        "qualifications"
+      ]
+    }
+  },
+  "record": {
+    "reference": "PW-08",
+    "issuer": "city-works",
+    "sector": "works",
+    "heading": "Deadline changed",
+    "text": "Deadline is moved to the following Monday",
+    "posted": "2026-10-04",
+    "expires": "2026-10-25",
+    "materiality": 3
+  },
+  "other_record": {
+    "reference": "PW-11",
+    "issuer": "city-works",
+    "sector": "works",
+    "heading": "Closing deadline changed",
+    "text": "Deadline applies from Monday",
+    "posted": "2026-10-04",
+    "expires": "2026-10-25",
+    "materiality": 4
+  },
+  "dirty_record": {
+    "reference": "PW-08",
+    "issuer": "city-works",
+    "sector": "works",
+    "heading": "Deadline changed",
+    "text": "Deadline is moved to the following Monday",
+    "posted": "2026-10-26",
+    "expires": "2026-10-25",
+    "materiality": 3
+  },
+  "control": {
+    "issuer": "city-works",
+    "approved": true,
+    "through": "2026-10-28",
+    "audiences": [
+      "contractors"
+    ]
+  },
+  "block": {
+    "issuer": "city-works",
+    "approved": false,
+    "through": "2026-10-28",
+    "audiences": [
+      "contractors"
+    ]
+  },
+  "criteria": {
+    "topic": "submission",
+    "sector": "works",
+    "audience": "contractors"
+  },
+  "query_failure": {
+    "topic": "eligibility-unknown",
+    "sector": "works",
+    "audience": "contractors"
+  },
+  "delivery_option": {
+    "route": "daily"
+  },
+  "result_field": "dispatch",
+  "actions": [
+    "stage-notice-rules",
+    "activate-notice-rules",
+    "read-notice-rules",
+    "notice-timeline",
+    "notice-rule-diff",
+    "ingest-amendment",
+    "get-amendment",
+    "amendment-revisions",
+    "amendment-quarantine",
+    "authorize-publisher",
+    "publisher-access",
+    "publisher-history",
+    "publisher-coverage",
+    "find-amendments",
+    "explain-amendment",
+    "compare-notice-days",
+    "dispatch-amendment",
+    "dispatch-status",
+    "revoke-dispatch",
+    "dispatch-history",
+    "audit-publisher-audience"
+  ]
+}

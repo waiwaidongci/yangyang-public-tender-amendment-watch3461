@@ -1,0 +1,349 @@
+[
+  {
+    "action": "stage-notice-rules",
+    "data": {
+      "version": "spring",
+      "settings": {
+        "sectors": [
+          "works",
+          "equipment"
+        ],
+        "minimum_weight": 2,
+        "vocabulary": {
+          "submission": [
+            "deadline",
+            "closing"
+          ],
+          "eligibility": [
+            "qualifications",
+            "accreditation"
+          ]
+        }
+      }
+    },
+    "expect": {
+      "version": "spring"
+    }
+  },
+  {
+    "action": "activate-notice-rules",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-01"
+    },
+    "expect": {
+      "activation": 1
+    }
+  },
+  {
+    "action": "ingest-amendment",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 1,
+      "data": {
+        "reference": "PW-08",
+        "issuer": "city-works",
+        "sector": "works",
+        "heading": "Deadline changed",
+        "text": "Deadline is moved to the following Monday",
+        "posted": "2026-10-04",
+        "expires": "2026-10-25",
+        "materiality": 3
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "ingest-amendment",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 1,
+      "data": {
+        "reference": "PW-11",
+        "issuer": "city-works",
+        "sector": "works",
+        "heading": "Closing deadline changed",
+        "text": "Deadline applies from Monday",
+        "posted": "2026-10-04",
+        "expires": "2026-10-25",
+        "materiality": 4
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "authorize-publisher",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "issuer": "city-works",
+        "approved": true,
+        "through": "2026-10-28",
+        "audiences": [
+          "contractors"
+        ]
+      },
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "authorize-publisher",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "issuer": "city-works",
+        "approved": true,
+        "through": "2026-10-28",
+        "audiences": [
+          "contractors"
+        ]
+      },
+      "key": "SOURCE-92"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "find-amendments",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "topic": "submission",
+        "sector": "works",
+        "audience": "contractors"
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "find-amendments",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "topic": "eligibility-unknown",
+        "sector": "works",
+        "audience": "contractors"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "dispatch-amendment",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "topic": "submission",
+        "sector": "works",
+        "audience": "contractors"
+      },
+      "key": "SOURCE-71",
+      "client": "dispatch",
+      "client_ref": "lookup-931",
+      "route": "daily"
+    },
+    "expect": {
+      "status": "issued",
+      "key": "SOURCE-71"
+    }
+  },
+  {
+    "action": "ingest-amendment",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 2,
+      "data": {
+        "reference": "PW-08",
+        "issuer": "city-works",
+        "sector": "works",
+        "heading": "Deadline changed",
+        "text": "Deadline is moved to the following Monday",
+        "posted": "2026-10-26",
+        "expires": "2026-10-25",
+        "materiality": 3
+      }
+    },
+    "expect": {
+      "admitted": false
+    }
+  },
+  {
+    "action": "get-amendment",
+    "data": {
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "source": {
+        "active": true,
+        "checksum": "0bbaa424c6633fb29cca24546ed0263ca0a30953e4dd73f0b7bdcbefe52e721b",
+        "data": {
+          "reference": "PW-08",
+          "issuer": "city-works",
+          "sector": "works",
+          "heading": "Deadline changed",
+          "text": "Deadline is moved to the following Monday",
+          "posted": "2026-10-04",
+          "expires": "2026-10-25",
+          "materiality": 3
+        },
+        "key": "SOURCE-71",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "action": "stage-notice-rules",
+    "data": {
+      "version": "autumn",
+      "settings": {
+        "sectors": [
+          "works",
+          "equipment"
+        ],
+        "minimum_weight": 3,
+        "vocabulary": {
+          "submission": [
+            "deadline",
+            "closing"
+          ],
+          "eligibility": [
+            "qualifications"
+          ]
+        }
+      }
+    },
+    "expect": {
+      "version": "autumn"
+    }
+  },
+  {
+    "action": "activate-notice-rules",
+    "data": {
+      "version": "autumn",
+      "starts": "2026-10-12"
+    },
+    "expect": {
+      "activation": 2
+    }
+  },
+  {
+    "action": "find-amendments",
+    "data": {
+      "day": "2026-10-12",
+      "criteria": {
+        "topic": "submission",
+        "sector": "works",
+        "audience": "contractors"
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "autumn"
+    }
+  },
+  {
+    "action": "authorize-publisher",
+    "data": {
+      "key": "SOURCE-71",
+      "version": 2,
+      "starts": "2026-10-13",
+      "config": {
+        "issuer": "city-works",
+        "approved": false,
+        "through": "2026-10-28",
+        "audiences": [
+          "contractors"
+        ]
+      }
+    },
+    "expect": {
+      "control_version": 2
+    }
+  },
+  {
+    "action": "find-amendments",
+    "data": {
+      "day": "2026-10-13",
+      "criteria": {
+        "topic": "submission",
+        "sector": "works",
+        "audience": "contractors"
+      }
+    },
+    "expect": {
+      "total": 1
+    }
+  },
+  {
+    "action": "activate-notice-rules",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-14",
+      "reason": "rollback"
+    },
+    "expect": {
+      "activation": 3,
+      "version": "spring"
+    }
+  },
+  {
+    "action": "find-amendments",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "topic": "submission",
+        "sector": "works",
+        "audience": "contractors"
+      }
+    },
+    "expect": {
+      "total": 1,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "ingest-amendment",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 2,
+      "active": false,
+      "data": {}
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "find-amendments",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "topic": "submission",
+        "sector": "works",
+        "audience": "contractors"
+      }
+    },
+    "expect": {
+      "total": 0
+    }
+  },
+  {
+    "action": "dispatch-history",
+    "data": {
+      "client": "dispatch",
+      "day": "2026-10-14"
+    }
+  }
+]

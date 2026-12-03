@@ -1,0 +1,33 @@
+@base = http://127.0.0.1:19502
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/stage-notice-rules
+Content-Type: application/json
+
+{
+  "version": "spring",
+  "settings": {
+    "sectors": [
+      "works",
+      "equipment"
+    ],
+    "minimum_weight": 2,
+    "vocabulary": {
+      "submission": [
+        "deadline",
+        "closing"
+      ],
+      "eligibility": [
+        "qualifications",
+        "accreditation"
+      ]
+    }
+  }
+}
