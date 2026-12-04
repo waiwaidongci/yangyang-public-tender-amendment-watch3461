@@ -113,6 +113,9 @@
     "dispatch-status",
     "revoke-dispatch",
     "dispatch-history",
-    "audit-publisher-audience"
+    "audit-publisher-audience",
+    "plan-dispatch-batch",
+    "dispatch-batch",
+    "dispatch-batch-status"
   ]
 }

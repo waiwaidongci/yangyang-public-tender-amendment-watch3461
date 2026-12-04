@@ -4,7 +4,9 @@ import secrets
 
 from ..codec import encode, payload_hash
 from ..errors import ServiceError
-from . import bulletins as collection, notice_rules as policy, amendment_recall as recall
+from . import batch_dispatch, bulletins as collection, notice_rules as policy
+from . import amendment_recall as recall
+from . import publisher_access as constraints
 
 
 def configure(db):
@@ -66,6 +68,8 @@ def recheck(db, row, day):
 
 
 def issue(db, data):
+    if batch_dispatch.is_batch(data):
+        return batch_dispatch.issue(db, data)
     channel = policy.channel_of(data)
     key = collection.key_of(data["key"])
     client = policy.version_of(data["client"])
@@ -104,15 +108,37 @@ def issue(db, data):
 
 def status(db, data):
     channel = policy.channel_of(data)
+    try:
+        row = lookup(db, channel, policy.version_of(data["receipt"]))
+    except ServiceError as error:
+        if error.code != "receipt_unknown":
+            raise
+        # Batch receipts live in their own ledger; re-read them with the
+        # coverage that is current on the requested day.
+        try:
+            return batch_dispatch.status(db, data)
+        except ServiceError as batch_error:
+            if batch_error.code == "batch_unknown":
+                raise error from None
+            raise
     day = policy.day_of(data["day"])
-    row = lookup(db, channel, policy.version_of(data["receipt"]))
     return render(row, recheck(db, row, day))
 
 
 def cancel(db, data):
     channel = policy.channel_of(data)
     receipt = policy.version_of(data["receipt"])
-    row = lookup(db, channel, receipt)
+    try:
+        row = lookup(db, channel, receipt)
+    except ServiceError as error:
+        if error.code != "receipt_unknown":
+            raise
+        try:
+            return batch_dispatch.cancel(db, channel, receipt)
+        except ServiceError as batch_error:
+            if batch_error.code == "batch_unknown":
+                raise error from None
+            raise
     if not row["cancelled"]:
         db.execute("UPDATE issuance SET cancelled=1 WHERE receipt=?", (receipt,))
     return render(lookup(db, channel, receipt))
@@ -127,8 +153,8 @@ def history(db, data):
         (channel, client, day),
     ).fetchall()
     receipts = [render(row, recheck(db, row, day)) for row in rows]
+    receipts.extend(batch_dispatch.client_history(db, channel, client, day))
     return {"channel": channel, "client": client, "receipts": receipts}
-
 
 
 

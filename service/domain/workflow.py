@@ -1,5 +1,6 @@
 """Register public tender amendment watch business actions."""
 from . import notice_rules, bulletins, publisher_access, amendment_recall, dispatch_log
+from . import batch_dispatch
 
 
 def configure(db):
@@ -7,6 +8,7 @@ def configure(db):
     bulletins.configure(db)
     publisher_access.configure(db)
     dispatch_log.configure(db)
+    batch_dispatch.configure(db)
 
 
 ACTIONS = {
@@ -30,6 +32,10 @@ ACTIONS = {
     "dispatch-status": dispatch_log.status,
     "revoke-dispatch": dispatch_log.cancel,
     "dispatch-history": dispatch_log.history,
+    "dispatch-batch": batch_dispatch.issue,
+    "plan-dispatch-batch": batch_dispatch.plan,
+    "dispatch-batch-status": batch_dispatch.status,
     "audit-publisher-audience": publisher_access.audience_check,
 }
-REPLAY_ACTIONS = ('stage-notice-rules', 'activate-notice-rules', 'ingest-amendment', 'authorize-publisher')
+REPLAY_ACTIONS = ('stage-notice-rules', 'activate-notice-rules', 'ingest-amendment',
+                  'authorize-publisher', 'dispatch-batch')

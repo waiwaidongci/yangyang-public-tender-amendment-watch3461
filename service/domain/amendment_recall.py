@@ -130,12 +130,13 @@ def contains_phrase(words, phrase):
     return any(words[i:i + len(sequence)] == sequence for i in range(len(words) - len(sequence) + 1))
 
 
-def match(source, query, settings):
-    if source["sector"] != query["sector"] or not source["posted"] <= query["day"] <= source["expires"]:
+def hit(source, topic, day, settings):
+    """Rate one source against one topic, keeping the original score formula."""
+    if not source["posted"] <= day <= source["expires"]:
         return None
     if source["materiality"] < settings["minimum_weight"]:
         return None
-    terms = settings["vocabulary"][query["topic"]]
+    terms = settings["vocabulary"][topic]
     heading, text = policy.words(source["heading"]), policy.words(source["text"])
     title_matches = [term for term in terms if contains_phrase(heading, term)]
     body_matches = [term for term in terms if contains_phrase(text, term)]
@@ -145,4 +146,14 @@ def match(source, query, settings):
     return score, {"heading_matches": title_matches, "detail_matches": body_matches,
                    "reference": source["reference"], "issuer": source["issuer"],
                    "posted": source["posted"], "expires": source["expires"],
-                   "audience": query["audience"], "headline": source["heading"]}
+                   "headline": source["heading"]}
+
+
+def match(source, query, settings):
+    if source["sector"] != query["sector"]:
+        return None
+    evidence = hit(source, query["topic"], query["day"], settings)
+    if evidence is None:
+        return None
+    score, proof = evidence
+    return score, proof | {"audience": query["audience"]}
